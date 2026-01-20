@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Help Portal - 24/7 Emergency Assistance</title>
+  <meta name="description" content="Fast emergency help portal with immediate access to emergency services, safety guidelines, and first aid information">
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS (YOUR PROVIDED FILE) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= NAVIGATION BAR ================= -->
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand d-flex align-items-center gap-3" href="#home">
+        <div class="ambulance-logo" aria-hidden="true">
+          <span class="light red"></span>
+          <i class="fas fa-ambulance"></i>
+          <span class="light blue"></span>
+        </div>
+        <span class="brand-text">Emergency Help Portal</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#guidelines">Guidelines</a></li>
+          <li class="nav-item"><a class="nav-link" href="#first-aid">First Aid</a></li>
+          <li class="nav-item"><a class="nav-link" href="#help">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= HERO / HOME SECTION ================= -->
+  <header class="hero-section" id="home">
+    <div class="hero-content container">
+      <div class="hero-badge">
+        <i class="fas fa-circle"></i> 24/7 Available
+      </div>
+      <h1 class="hero-title">Emergency Help Portal</h1>
+      <p class="hero-subtitle">
+        Immediate access to critical emergency services and safety guidance when every second matters.
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number">100+</span>
+          <span class="stat-label">Services</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">24/7</span>
+          <span class="stat-label">Always Open</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number">30s</span>
+          <span class="stat-label">Response Time</span>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <a href="#services" class="btn-emergency btn-secondary">
+          <i class="fas fa-list"></i> View Services
+        </a>
+        <a href="tel:911" class="btn-emergency btn-primary">
+          <i class="fas fa-phone-alt"></i> Call Emergency (911)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= EMERGENCY ALERT SYSTEM ================= -->
+  <div id="emergencyAlert" class="emergency-alert" role="alert" aria-live="assertive">
+    <div class="alert-content">
+      <div class="alert-icon">
+        <i class="fas fa-exclamation-circle"></i>
+      </div>
+      <div class="alert-message">
+        <h3 class="alert-title" id="alertTitle">Emergency Service Initiated</h3>
+        <p class="alert-description" id="alertDescription">Your emergency request has been received.</p>
+        <p class="alert-instruction" id="alertInstruction">Our team is being notified.</p>
+      </div>
+      <button class="alert-close" id="closeAlert" aria-label="Close alert">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="alert-progress" id="alertProgress"></div>
+  </div>
+
+  <!-- ================= EMERGENCY SERVICES ================= -->
+  <section class="services-section fade-in-scroll" id="services">
+    <div class="container">
+      <h2 class="section-title">Emergency Services</h2>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-3">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="fas fa-ambulance"></i></div>
+            <h3 class="service-title">Ambulance</h3>
+            <p class="service-description">
+              Immediate medical assistance and patient transport.
+            </p>
+            <button class="service-number" data-service="Ambulance" data-number="108" onclick="triggerEmergencyAlert('Ambulance', 'Medical Emergency Response', 'Ambulance service is being dispatched to your location. Emergency medical personnel will arrive within 5-10 minutes.')">
+              108
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="fas fa-fire-extinguisher"></i></div>
+            <h3 class="service-title">Fire Brigade</h3>
+            <p class="service-description">
+              Rapid response to fires and rescue operations.
+            </p>
+            <button class="service-number" data-service="Fire Brigade" data-number="101" onclick="triggerEmergencyAlert('Fire Brigade', 'Fire & Rescue Response', 'Fire brigade is being dispatched. Our team will arrive to secure the area and provide immediate assistance.')">
+              101
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3 class="service-title">Police</h3>
+            <p class="service-description">
+              Law enforcement and emergency protection services.
+            </p>
+            <button class="service-number" data-service="Police" data-number="100" onclick="triggerEmergencyAlert('Police', 'Police Assistance Request', 'Police units are being dispatched to your location. Officers will be there shortly to help.')">
+              100
+            </button>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-3">
+          <div class="service-card h-100">
+            <div class="service-icon"><i class="fas fa-droplet"></i></div>
+            <h3 class="service-title">Blood Donation</h3>
+            <p class="service-description">
+              Emergency blood support and donor coordination.
+            </p>
+            <button class="service-number" data-service="Blood Donation" data-number="1910" onclick="triggerEmergencyAlert('Blood Donation', 'Blood Support Service', 'Blood donation coordination service is being notified. Available donors will be contacted for emergency supply.')">
+              1910
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SAFETY GUIDELINES ================= -->
+  <section class="guidelines-section fade-in-scroll" id="guidelines">
+    <div class="container">
+      <h2 class="section-title">Safety Guidelines</h2>
+
+      <div class="accordion" id="safetyAccordion">
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#medical">
+              Medical Emergencies
+            </button>
+          </h2>
+          <div id="medical" class="accordion-collapse collapse show">
+            <div class="accordion-body">
+              <ul>
+                <li>Call emergency services immediately</li>
+                <li>Check breathing and consciousness</li>
+                <li>Do not move injured persons unnecessarily</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#fire">
+              Fire Safety
+            </button>
+          </h2>
+          <div id="fire" class="accordion-collapse collapse">
+            <div class="accordion-body">
+              <ul>
+                <li>Evacuate immediately and stay low</li>
+                <li>Do not use elevators</li>
+                <li>Call fire services once safe</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#disaster">
+              General Disasters
+            </button>
+          </h2>
+          <div id="disaster" class="accordion-collapse collapse">
+            <div class="accordion-body">
+              <ul>
+                <li>Stay calm and follow official instructions</li>
+                <li>Move to safe open areas</li>
+                <li>Avoid damaged infrastructure</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FIRST AID SECTION ================= -->
+  <section class="firstaid-section fade-in-scroll" id="first-aid">
+    <div class="container">
+      <h2 class="section-title">First Aid & Response Tips</h2>
+      <div class="row g-4">
+
+        <div class="col-md-6 col-lg-4">
+          <div class="firstaid-card">
+            <div class="firstaid-icon"><i class="fas fa-heart"></i></div>
+            <h3 class="firstaid-title">CPR</h3>
+            <p class="firstaid-description">
+              Chest compressions at 100-120 beats per minute. Check airway and provide rescue breaths.
+            </p>
+            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="firstaid-card">
+            <div class="firstaid-icon"><i class="fas fa-bandage"></i></div>
+            <h3 class="firstaid-title">Wound Care</h3>
+            <p class="firstaid-description">
+              Stop bleeding with direct pressure. Clean wound and apply sterile dressing promptly.
+            </p>
+            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="firstaid-card">
+            <div class="firstaid-icon"><i class="fas fa-fire"></i></div>
+            <h3 class="firstaid-title">Burns</h3>
+            <p class="firstaid-description">
+              Cool burn with water for 10-20 minutes. Cover with clean cloth and seek medical help.
+            </p>
+            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="firstaid-card">
+            <div class="firstaid-icon"><i class="fas fa-bolt"></i></div>
+            <h3 class="firstaid-title">Shock</h3>
+            <p class="firstaid-description">
+              Lay person down, elevate legs. Keep warm with blankets and monitor vital signs.
+            </p>
+            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="firstaid-card">
+            <div class="firstaid-icon"><i class="fas fa-skull-crossbones"></i></div>
+            <h3 class="firstaid-title">Poisoning</h3>
+            <p class="firstaid-description">
+              Identify the poison. Call poison control immediately. Don't induce vomiting.
+            </p>
+            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="firstaid-card">
+            <div class="firstaid-icon"><i class="fas fa-x-ray"></i></div>
+            <h3 class="firstaid-title">Fractures</h3>
+            <p class="firstaid-description">
+              Immobilize the injured area. Apply ice and elevate. Seek medical attention immediately.
+            </p>
+            <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EMERGENCY CONTACTS ================= -->
+  <section class="contacts-section fade-in-scroll" id="contacts">
+    <div class="container">
+      <h2 class="section-title">Quick Emergency Contacts</h2>
+      <div class="row g-4">
+
+        <div class="col-md-4">
+          <div class="contact-item">
+            <div class="contact-label">National Emergency</div>
+            <a href="tel:112" class="contact-number">112</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="contact-item">
+            <div class="contact-label">Disaster Helpline</div>
+            <a href="tel:1078" class="contact-number">1078</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="contact-item">
+            <div class="contact-label">Women Safety</div>
+            <a href="tel:181" class="contact-number">181</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="contact-item">
+            <div class="contact-label">Poison Control</div>
+            <a href="tel:1800" class="contact-number">1800</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="contact-item">
+            <div class="contact-label">Suicide Prevention</div>
+            <a href="tel:1393" class="contact-number">1393</a>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="contact-item">
+            <div class="contact-label">Disaster Management</div>
+            <a href="tel:1098" class="contact-number">1098</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ SECTION ================= -->
+  <section class="faq-section fade-in-scroll" id="faq">
+    <div class="container">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="accordion" id="faqAccordion">
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                  <i class="fas fa-question-circle"></i> What should I do in an emergency?
+                </button>
+              </h2>
+              <div id="faq1" class="accordion-collapse collapse show">
+                <div class="accordion-body">
+                  First, ensure your safety. Call emergency services (911 or your local emergency number) immediately. Provide clear information about your location, situation, and any injuries. Follow the dispatcher's instructions carefully.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                  <i class="fas fa-question-circle"></i> When should I call emergency services?
+                </button>
+              </h2>
+              <div id="faq2" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  Call 911 if someone is unconscious, experiencing severe chest pain, having difficulty breathing, severe bleeding, choking, or any life-threatening situation. It's better to call when in doubt.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                  <i class="fas fa-question-circle"></i> How can I prepare for emergencies?
+                </button>
+              </h2>
+              <div id="faq3" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  Keep emergency numbers saved, have a first aid kit at home, take first aid training, create an emergency plan with your family, and keep important documents accessible.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                  <i class="fas fa-question-circle"></i> What is CPR and why is it important?
+                </button>
+              </h2>
+              <div id="faq4" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  CPR (Cardiopulmonary Resuscitation) combines chest compressions and rescue breaths to maintain blood circulation and oxygen to vital organs when someone's heart stops. It can save lives before emergency services arrive.
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-item">
+              <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5">
+                  <i class="fas fa-question-circle"></i> What is the recovery position?
+                </button>
+              </h2>
+              <div id="faq5" class="accordion-collapse collapse">
+                <div class="accordion-body">
+                  The recovery position is placing an unconscious person on their side to keep their airway open and allow fluids to drain from the mouth, preventing choking.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT FORM ================= -->
+  <section class="form-section fade-in-scroll" id="help">
+    <div class="container">
+      <h2 class="section-title">Contact & Help Request</h2>
+
+      <div class="row g-5">
+        <!-- Contact Form -->
+        <div class="col-lg-6">
+          <div class="form-container">
+            <h3 class="form-section-title"><i class="fas fa-envelope"></i> Send Your Request</h3>
+            <form id="emergencyForm" class="emergency-form">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" class="form-control" name="name" placeholder="Enter your name" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control" name="phone" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Email Address</label>
+                  <input type="email" class="form-control" name="email" placeholder="Enter email address">
+                </div>
+
+                <div class="col-md-6">
+                  <label class="form-label">Location</label>
+                  <input type="text" class="form-control" name="location" placeholder="Enter your location" required>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Emergency Type</label>
+                  <select class="form-select" name="emergencyType" required>
+                    <option selected disabled>Select emergency type</option>
+                    <option>Medical</option>
+                    <option>Fire</option>
+                    <option>Police</option>
+                    <option>Natural Disaster</option>
+                    <option>Road Accident</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Severity Level</label>
+                  <div class="severity-options">
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="severity" id="low" value="Low">
+                      <label class="form-check-label" for="low">Low</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="severity" id="medium" value="Medium">
+                      <label class="form-check-label" for="medium">Medium</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                      <input class="form-check-input" type="radio" name="severity" id="critical" value="Critical">
+                      <label class="form-check-label" for="critical">Critical</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label">Message</label>
+                  <textarea class="form-control" name="message" placeholder="Describe the situation in detail" required></textarea>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Submit Request
+                  </button>
+                </div>
+
+                <div class="col-12">
+                  <p class="form-note">
+                    <i class="fas fa-info-circle"></i> For life-threatening emergencies, please call 911 immediately instead of using this form.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Location Map -->
+        <div class="col-lg-6">
+          <div class="map-container">
+            <h3 class="form-section-title"><i class="fas fa-map-marker-alt"></i> Our Location</h3>
+            <iframe 
+              class="emergency-map" 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3152.171359462816!2d-122.41941508468204!3d37.77492977159667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064d2e59e8d%3A0x82190ac5c3a8a3ee!2sEmergency%20Services%20Center!5e0!3m2!1sen!2sus!4v1642024800000" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Emergency Services Location Map"
+              aria-label="Map showing location of Emergency Services Center">
+            </iframe>
+            <div class="map-info">
+              <p><i class="fas fa-phone"></i> <strong>Emergency Hotline:</strong> 911</p>
+              <p><i class="fas fa-clock"></i> <strong>Available:</strong> 24/7</p>
+              <p><i class="fas fa-info-circle"></i> For urgent matters, call directly instead of using the form.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="row">
+          <!-- About Section -->
+          <div class="col-lg-3 col-md-6 col-sm-6">
+            <h5 class="footer-title">About Portal</h5>
+            <p class="footer-desc">Your trusted 24/7 emergency assistance platform providing immediate access to critical services and professional safety guidance.</p>
+          </div>
+
+          <!-- Emergency Numbers -->
+          <div class="col-lg-3 col-md-6 col-sm-6">
+            <h5 class="footer-title">Emergency Numbers</h5>
+            <ul class="footer-links">
+              <li><a href="tel:911">911 - Medical</a></li>
+              <li><a href="tel:112">112 - General</a></li>
+              <li><a href="tel:181">181 - Women Safety</a></li>
+            </ul>
+          </div>
+
+          <!-- Resources -->
+          <div class="col-lg-3 col-md-6 col-sm-6">
+            <h5 class="footer-title">Resources</h5>
+            <ul class="footer-links">
+              <li><a href="#services">Emergency Services</a></li>
+              <li><a href="#guidelines">Safety Guidelines</a></li>
+              <li><a href="#first-aid">First Aid Tips</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="col-lg-3 col-md-6 col-sm-6">
+            <h5 class="footer-title">Newsletter</h5>
+            <p class="footer-desc">Get emergency alerts and safety updates to your inbox.</p>
+            <form class="newsletter-form" onsubmit="return false;">
+              <input type="email" placeholder="Your email" required>
+              <button type="submit"><i class="fas fa-arrow-right"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Social & Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-social">
+          <a href="#" class="social-icon" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-icon" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-icon" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-icon" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+
+        <div class="footer-disclaimer">
+          <i class="fas fa-info-circle"></i>
+          <span>This portal provides emergency guidance. Always contact official emergency services (911) directly in critical situations.</span>
+        </div>
+
+        <div class="footer-links-bottom">
+          <a href="#">Privacy Policy</a>
+          <span class="divider">•</span>
+          <a href="#">Terms of Service</a>
+          <span class="divider">•</span>
+          <a href="#">Contact Us</a>
+        </div>
+
+        <p class="footer-copyright">
+          © 2026 Emergency Help Portal. All rights reserved. Designed with <i class="fas fa-heart"></i> for safety.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Emergency Alert Function
+    function triggerEmergencyAlert(service, title, message) {
+      const alert = document.getElementById('emergencyAlert');
+      const alertTitle = document.getElementById('alertTitle');
+      const alertDescription = document.getElementById('alertDescription');
+      const alertInstruction = document.getElementById('alertInstruction');
+      const alertProgress = document.getElementById('alertProgress');
+      
+      // Update alert content
+      alertTitle.textContent = `${service} - ${title}`;
+      alertDescription.textContent = message;
+      alertInstruction.textContent = 'Dispatching help to your location...';
+      
+      // Show alert with animation
+      alert.classList.add('show');
+      
+      // Reset and animate progress bar
+      alertProgress.style.width = '0%';
+      setTimeout(() => {
+        alertProgress.style.width = '100%';
+      }, 50);
+      
+      // Auto-hide after 8 seconds
+      setTimeout(() => {
+        alert.classList.remove('show');
+      }, 8000);
+      
+      // Scroll to alert
+      alert.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function main() {
+      // Fade-in on scroll animation (optimized for smooth scrolling)
+      const elements = document.querySelectorAll('.fade-in-scroll');
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+      elements.forEach(el => observer.observe(el));
+
+      // Close alert button
+      const closeAlert = document.getElementById('closeAlert');
+      if (closeAlert) {
+        closeAlert.addEventListener('click', () => {
+          document.getElementById('emergencyAlert').classList.remove('show');
+        });
+      }
+
+      // Form submission handler
+      const form = document.getElementById('emergencyForm');
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          const formData = new FormData(this);
+          const data = Object.fromEntries(formData);
+          console.log('Emergency Request Submitted:', data);
+          
+          // Trigger alert for form submission
+          triggerEmergencyAlert(
+            data.emergencyType,
+            'Help Request Received',
+            `Your ${data.emergencyType.toLowerCase()} emergency request has been logged. Our team is reviewing your submission and will contact you at ${data.phone} shortly.`
+          );
+          
+          // Show success message
+          setTimeout(() => {
+            alert('Thank you! Your emergency request has been submitted. We will contact you shortly.');
+            this.reset();
+          }, 1000);
+        });
+      }
+
+      // Smooth scrolling for anchor links (optimized)
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href !== '#' && document.querySelector(href)) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            // Close mobile menu if open
+            const navbarCollapse = document.querySelector('.navbar-collapse');
+            if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+              document.querySelector('.navbar-toggler').click();
+            }
+          }
+        });
+      });
+
+      // Mobile menu close on link click
+      const navbarToggler = document.querySelector('.navbar-toggler');
+      const navbarCollapse = document.querySelector('.navbar-collapse');
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+          if (navbarCollapse.classList.contains('show')) {
+            navbarToggler.click();
+          }
+        });
+      });
+
+      // Add scroll animation to navbar
+      window.addEventListener('scroll', () => {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+          navbar.classList.add('scrolled');
+        } else {
+          navbar.classList.remove('scrolled');
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', main);
+  </script>
+
+</body>
+</html>
